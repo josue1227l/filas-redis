@@ -1,0 +1,14 @@
+{
+  "name": "filas-redis",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "api": "node api.js",
+    "worker": "node worker.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "redis": "^5.8.3"
+  }
+}
