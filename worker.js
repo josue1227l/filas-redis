@@ -1,8 +1,8 @@
-import { conectar } from './redis.js';
+import { conectarRedis } from './redis.js';
 import { FilaRedis } from './fila-redis.js';
 
 const workerId = process.argv[2] ?? 'worker-1';
-const client = await conectar();
+const client = await conectarRedis();
 const bloqueante = await client.duplicate().connect();
 const fila = new FilaRedis(client, 'fila:emails', { maxTentativas: 3 });
 

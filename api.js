@@ -1,8 +1,8 @@
 import express from 'express';
-import { conectar } from './redis.js';
+import { conectarRedis } from './redis.js';
 import { FilaRedis } from './fila-redis.js';
 
-const client = await conectar();
+const client = await conectarRedis();
 const fila = new FilaRedis(client, 'fila:emails');
 const app = express();
 

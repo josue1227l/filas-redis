@@ -1,15 +1,19 @@
+import 'dotenv/config';
 import { createClient } from 'redis';
 
-export async function conectar() {
-  const client = createClient({
-    url: process.env.REDIS_URL ?? 'redis://localhost:6379',
-  });
+const redis = createClient({
+  url: process.env.REDIS_URL
+});
 
-  client.on('error', (erro) => {
-    console.error('Erro no Redis:', erro.message);
-  });
+redis.on('error', (erro) => {
+  console.error('Erro no Redis:', erro.message);
+});
 
-  await client.connect();
-  console.log('Conectado ao Redis.');
-  return client;
+export async function conectarRedis() {
+  if (!redis.isOpen) {
+    await redis.connect();
+    console.log('Conectado ao Redis!');
+  }
+
+  return redis;
 }
